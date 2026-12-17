@@ -7,9 +7,18 @@ declare global {
 
 export function getPool(): Pool {
   if (!global.__handsurePool) {
-    const connectionString = process.env.DATABASE_URL;
-    if (!connectionString) {
+    const rawConnectionString = process.env.DATABASE_URL;
+    if (!rawConnectionString) {
       throw new Error("DATABASE_URL environment variable is not set.");
+    }
+    // Strip sslmode from the URL so pg-connection-string does not override ssl: { rejectUnauthorized: false }
+    let connectionString = rawConnectionString;
+    try {
+      const parsed = new URL(rawConnectionString);
+      parsed.searchParams.delete("sslmode");
+      connectionString = parsed.toString();
+    } catch {
+      // Fall back to raw string if URL parsing fails
     }
     global.__handsurePool = new Pool({
       connectionString,

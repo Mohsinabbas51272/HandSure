@@ -40,8 +40,10 @@ if (!fs.existsSync(sqlitePath)) {
 }
 
 const sqlite = new DatabaseSync(sqlitePath);
+const parsedDbUrl = new URL(DATABASE_URL);
+parsedDbUrl.searchParams.delete("sslmode");
 const pool = new Pool({
-  connectionString: DATABASE_URL,
+  connectionString: parsedDbUrl.toString(),
   ssl: { rejectUnauthorized: false },
 });
 
