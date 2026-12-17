@@ -133,12 +133,12 @@ export default function TechnicianView({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
           {!isPortalMode && (
             <select
               value={activeTech.id}
               onChange={(e) => setSelectedTechId(Number(e.target.value))}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800"
+              className="w-full sm:w-auto rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800"
             >
               {technicians.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -151,7 +151,7 @@ export default function TechnicianView({
           <select
             value={activeTech.subscription_tier}
             onChange={(e) => changePlan(e.target.value as SubscriptionTier)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-emerald-800"
+            className="w-full sm:w-auto rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-emerald-800"
           >
             <option value="Free">Free Plan (15% fee)</option>
             <option value="Pro">Pro Plan (10% fee)</option>
@@ -161,7 +161,7 @@ export default function TechnicianView({
           {!isPortalMode && (
             <button
               onClick={() => setShowRegister(true)}
-              className="inline-flex items-center gap-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3 py-2 text-xs font-semibold"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3 py-2 text-xs font-semibold"
             >
               <UserPlus className="w-3.5 h-3.5" />
               New Tech
@@ -172,12 +172,12 @@ export default function TechnicianView({
 
       {/* 2 Simple Summary Cards */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl bg-white border border-slate-200 p-4">
+        <div className="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 min-w-0">
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>Total Earnings</span>
-            <Wallet className="w-4 h-4 text-emerald-600" />
+            <span className="truncate">Total Earnings</span>
+            <Wallet className="w-4 h-4 text-emerald-600 shrink-0" />
           </div>
-          <div className="text-xl sm:text-2xl font-bold text-slate-900">
+          <div className="text-lg sm:text-2xl font-bold text-slate-900 truncate">
             {stats.net.toLocaleString()} <span className="text-xs font-normal">PKR</span>
           </div>
           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -185,12 +185,12 @@ export default function TechnicianView({
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white border border-slate-200 p-4">
+        <div className="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 min-w-0">
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>Active Jobs</span>
-            <Briefcase className="w-4 h-4 text-sky-600" />
+            <span className="truncate">Active Jobs</span>
+            <Briefcase className="w-4 h-4 text-sky-600 shrink-0" />
           </div>
-          <div className="text-xl sm:text-2xl font-bold text-slate-900">
+          <div className="text-lg sm:text-2xl font-bold text-slate-900">
             {stats.activeCount}
           </div>
           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -222,7 +222,7 @@ export default function TechnicianView({
                 </p>
               </div>
               {c.revisit_status !== "Completed" && (
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   {c.revisit_status !== "Scheduled" && (
                     <button
                       onClick={() => updateRevisitStatus(c.id, "Scheduled")}
@@ -259,8 +259,8 @@ export default function TechnicianView({
                 key={b.id}
                 className="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs font-bold bg-slate-100 px-2 py-0.5 rounded">
                       {b.booking_code}
                     </span>

@@ -72,25 +72,25 @@ export default function PortalShell({ expectedRole }: PortalShellProps) {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 min-w-0">
             <Link
               href="/"
-              className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center"
+              className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0"
             >
               <Wrench className="w-5 h-5" />
             </Link>
-            <div>
-              <span className="font-bold text-base sm:text-lg text-slate-900">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <span className="font-bold text-base sm:text-lg text-slate-900 truncate">
                 HandSure
               </span>
-              <span className="ml-2 text-[11px] font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase bg-slate-100 text-slate-700 px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
                 {expectedRole} Portal
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <span className="hidden sm:inline text-xs text-slate-600">
               Signed in as <strong>{user.name}</strong>
             </span>
@@ -103,10 +103,10 @@ export default function PortalShell({ expectedRole }: PortalShellProps) {
             </button>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700"
             >
               <LogOut className="w-3.5 h-3.5" />
-              Sign Out
+              <span className="hidden xs:inline sm:inline">Sign Out</span>
             </button>
           </div>
         </div>

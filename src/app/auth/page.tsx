@@ -78,7 +78,7 @@ export default function AuthPage() {
           </Link>
         </div>
 
-        <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
+        <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
               <Wrench className="w-5 h-5" />
@@ -161,7 +161,7 @@ export default function AuthPage() {
                   required
                 />
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <select
                     value={country}
                     onChange={(e) => {
@@ -169,7 +169,7 @@ export default function AuthPage() {
                       setCountry(next);
                       setCity(COUNTRY_CITIES[next]?.[0] ?? "Lahore");
                     }}
-                    className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c} value={c}>
@@ -180,7 +180,7 @@ export default function AuthPage() {
                   <select
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
                   >
                     {(COUNTRY_CITIES[country] ?? []).map((c) => (
                       <option key={c} value={c}>
@@ -191,11 +191,11 @@ export default function AuthPage() {
                 </div>
 
                 {role === "technician" && (
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value as ServiceCategory)}
-                      className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -208,7 +208,7 @@ export default function AuthPage() {
                       placeholder="Area (e.g. DHA Phase 5)"
                       value={area}
                       onChange={(e) => setArea(e.target.value)}
-                      className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
                       required
                     />
                   </div>

@@ -127,40 +127,40 @@ export default function AdminView({
   return (
     <div className="space-y-5">
       {/* 3 Simple Metrics */}
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-        <div className="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4">
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 mb-1">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="col-span-2 sm:col-span-1 rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
             <span>Platform Rev</span>
-            <DollarSign className="w-4 h-4 text-emerald-600 hidden sm:block" />
+            <DollarSign className="w-4 h-4 text-emerald-600" />
           </div>
-          <div className="text-base sm:text-2xl font-bold text-slate-900">
-            {metrics.totalPlatformRev.toLocaleString()}
+          <div className="text-xl sm:text-2xl font-bold text-slate-900">
+            {metrics.totalPlatformRev.toLocaleString()} <span className="text-xs font-normal">PKR</span>
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-500">
+          <p className="text-[11px] text-slate-500">
             Escrow: {metrics.escrowHeld.toLocaleString()} • Paid: {metrics.paidTotal.toLocaleString()}
           </p>
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4">
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 mb-1">
+          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
             <span>Open Issues</span>
-            <Bot className="w-4 h-4 text-indigo-600 hidden sm:block" />
+            <Bot className="w-4 h-4 text-indigo-600" />
           </div>
-          <div className="text-base sm:text-2xl font-bold text-slate-900">
+          <div className="text-xl sm:text-2xl font-bold text-slate-900">
             {complaints.filter((c) => c.status !== "Resolved").length}
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-500">AI classified</p>
+          <p className="text-[11px] text-slate-500">AI classified</p>
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4">
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 mb-1">
+          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
             <span>Verified</span>
-            <Users className="w-4 h-4 text-sky-600 hidden sm:block" />
+            <Users className="w-4 h-4 text-sky-600" />
           </div>
-          <div className="text-base sm:text-2xl font-bold text-slate-900">
+          <div className="text-xl sm:text-2xl font-bold text-slate-900">
             {metrics.verifiedCount}/{technicians.length}
           </div>
-          <p className="text-[10px] sm:text-[11px] text-slate-500">Technicians</p>
+          <p className="text-[11px] text-slate-500">Technicians</p>
         </div>
       </div>
 
@@ -276,11 +276,11 @@ export default function AdminView({
                   }
                   className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs focus:border-indigo-600 focus:outline-none"
                 />
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => saveResolutionNote(c)}
-                    className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700"
+                    className="flex-1 sm:flex-none px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700"
                   >
                     Save Update
                   </button>
@@ -288,7 +288,7 @@ export default function AdminView({
                     <button
                       type="button"
                       onClick={() => orderTechnicianRevisit(c)}
-                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold"
+                      className="flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold"
                     >
                       Order Revisit
                     </button>
